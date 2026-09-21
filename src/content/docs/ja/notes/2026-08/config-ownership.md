@@ -1,4 +1,5 @@
 ---
+draft: false
 title: 設定の所有箇所を明確にする
 description: プロジェクト情報、色、レイアウト規則を管理するファイルを記録します。
 slug: ja/notes/config-ownership

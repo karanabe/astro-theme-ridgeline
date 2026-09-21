@@ -1,4 +1,5 @@
 ---
+draft: false
 title: 最初のマイルストーンを決める
 description: プロジェクトの方向性を確かめられる小さな初期目標を残します。
 slug: ja/notes/first-milestone

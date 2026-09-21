@@ -1,4 +1,5 @@
 ---
+draft: false
 title: テンプレート設定
 description: スターター導入時に変更するファイルと設定の一覧です。
 publishedAt: 2026-08-30
@@ -91,6 +92,7 @@ KaTeXまたは連携パッケージの更新後は `pnpm test` と `pnpm build` 
 ---
 title: CLIをインストールする
 description: macOS、Linux、WindowsにCLIをインストールします。
+draft: false
 publishedAt: 2026-08-20
 updatedAt: 2026-08-28
 tags:
@@ -100,6 +102,10 @@ sidebar:
   order: 2
 ---
 ```
+
+`draft` には `true` または `false` を指定します。省略時は `false` です。Markdown・MDXの各ページに `draft: true` を設定すると、その内容は本番ビルドの `dist/` に出力されず、ページ、サイトマップ、Pagefind検索、自動生成ナビゲーション、Notesの記事一覧と月別アーカイブ、タグ検索から除外されます。`pnpm dev` では下書きのURLを直接開いてプレビューできます。Notesの記事一覧とタグ検索では開発中も下書きを表示しません。`draft: false` に戻すと、次回ビルドから公開されます。
+
+すべての言語で非公開にするには、各翻訳にも `draft: true` を設定してください。英語版が公開されている場合、日本語の下書きと同じURLに英語版がフォールバックとして出力されることがあります。`public/` のファイルは常に `dist/` にコピーされるため、非公開のファイルはこのディレクトリに置かないでください。
 
 `description` は、ヒーローのないページでタイトルの下に表示されます。本文に入る前に内容が伝わる短い説明にしてください。
 

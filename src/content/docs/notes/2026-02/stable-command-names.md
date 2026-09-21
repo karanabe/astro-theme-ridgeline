@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Choose stable command names
 description: Preserve the reasoning behind a durable CLI naming choice.
 slug: notes/stable-command-names

@@ -1,4 +1,5 @@
 ---
+draft: false
 title: A place for project notes
 description: Why this starter keeps short-lived project context separate from its guides.
 slug: notes/welcome

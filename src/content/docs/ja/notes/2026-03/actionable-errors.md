@@ -1,4 +1,5 @@
 ---
+draft: false
 title: 次の行動が分かるエラーを書く
 description: ドキュメントのコマンドが失敗したときに必要な情報を記録します。
 slug: ja/notes/actionable-errors

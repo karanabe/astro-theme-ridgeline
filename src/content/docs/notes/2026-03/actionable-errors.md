@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Write actionable error messages
 description: Record what readers need when a documented command fails.
 slug: notes/actionable-errors

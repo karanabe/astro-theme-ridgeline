@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Check Windows examples separately
 description: Track the decision to verify platform-specific command behavior.
 slug: notes/windows-examples

@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Getting started
 description: Adapt the documentation starter to your open-source project.
 publishedAt: 2026-08-30

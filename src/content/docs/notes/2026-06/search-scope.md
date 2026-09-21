@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Keep search scopes intentional
 description: Explain why documentation and Notes use separate tag explorers.
 slug: notes/search-scope

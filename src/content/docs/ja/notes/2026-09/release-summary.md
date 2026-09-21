@@ -1,4 +1,5 @@
 ---
+draft: false
 title: リリースメモを簡潔に保つ
 description: 利用者に見える変更を先に伝える方針を記録します。
 slug: ja/notes/release-summary

@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Define the first milestone
 description: Keep an early project goal small enough to validate direction.
 slug: notes/first-milestone

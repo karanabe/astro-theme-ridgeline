@@ -1,4 +1,5 @@
 ---
+draft: false
 title: リリースチェックリストを再利用する
 description: リリース時に繰り返すドキュメント確認を見える形で残します。
 slug: ja/notes/release-checklist

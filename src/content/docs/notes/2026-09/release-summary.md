@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Keep release notes concise
 description: Record the decision to lead release updates with user-visible changes.
 slug: notes/release-summary

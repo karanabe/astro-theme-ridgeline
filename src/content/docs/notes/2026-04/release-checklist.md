@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Reuse the release checklist
 description: Keep recurring documentation checks visible during releases.
 slug: notes/release-checklist

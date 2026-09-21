@@ -1,4 +1,5 @@
 ---
+draft: false
 title: プロジェクトメモを残す場所
 description: 短いプロジェクト情報をガイドから分けて残す理由を説明します。
 slug: ja/notes/welcome

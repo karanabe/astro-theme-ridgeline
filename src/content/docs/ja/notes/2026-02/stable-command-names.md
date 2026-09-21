@@ -1,4 +1,5 @@
 ---
+draft: false
 title: 安定したコマンド名を選ぶ
 description: 長く使えるCLI名を選んだ理由を残します。
 slug: ja/notes/stable-command-names

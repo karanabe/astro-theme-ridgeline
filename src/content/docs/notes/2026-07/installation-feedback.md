@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Capture installation feedback
 description: Preserve a short record of friction found during setup testing.
 slug: notes/installation-feedback

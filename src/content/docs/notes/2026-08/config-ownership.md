@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Clarify configuration ownership
 description: Record which files own project metadata, colors, and layout rules.
 slug: notes/config-ownership

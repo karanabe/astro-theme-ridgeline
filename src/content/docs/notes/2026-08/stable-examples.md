@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Prefer stable command examples
 description: Keep copied commands dependable across documentation updates.
 slug: notes/stable-examples

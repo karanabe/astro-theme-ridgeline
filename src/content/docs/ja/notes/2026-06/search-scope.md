@@ -1,4 +1,5 @@
 ---
+draft: false
 title: 検索範囲を意図的に分ける
 description: ドキュメントとNotesでタグ検索を分ける理由を説明します。
 slug: ja/notes/search-scope

@@ -1,4 +1,5 @@
 ---
+draft: false
 title: Windows向けの例を個別に確認する
 description: OS固有のコマンド動作を確認する方針を記録します。
 slug: ja/notes/windows-examples

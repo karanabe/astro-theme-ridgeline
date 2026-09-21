@@ -1,4 +1,5 @@
 ---
+draft: false
 title: 安定したコマンド例を優先する
 description: ドキュメント更新後も安全に使えるコマンド例を保ちます。
 slug: ja/notes/stable-examples

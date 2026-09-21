@@ -1,4 +1,5 @@
 ---
+draft: false
 title: はじめに
 description: ドキュメントスターターをOSSプロジェクト向けに設定します。
 publishedAt: 2026-08-30

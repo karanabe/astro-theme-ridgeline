@@ -1,4 +1,5 @@
 ---
+draft: false
 title: インストール時の気付きを残す
 description: セットアップ確認で見つけた分かりにくさを短く記録します。
 slug: ja/notes/installation-feedback

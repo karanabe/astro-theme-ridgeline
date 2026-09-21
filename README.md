@@ -8,7 +8,7 @@ Use this README as the documentation setup guide after creating a project from t
 
 Requirements:
 
-- A current Node.js release supported by Astro
+- Node.js 22.12.0 or later, as required by Astro and Mermaid
 - [pnpm](https://pnpm.io/)
 
 ```sh
@@ -20,12 +20,15 @@ The development server runs in the background at `http://localhost:4321` by defa
 
 The mobile documentation menu uses the browser's native Popover API. [Starlight 0.42](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md#0420) requires Chrome/Edge 116+, Firefox 125+, or Safari 17+.
 
+[Mermaid 12](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.0.0) diagrams additionally require an ES2024-capable browser, including Safari 17.4 or later.
+
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Start the development server in background mode |
 | `pnpm dev:status` | Show the background server status |
 | `pnpm dev:logs` | Read development server logs |
 | `pnpm dev:stop` | Stop the background server |
+| `pnpm test` | Check KaTeX dependency alignment and Markdown math rendering |
 | `pnpm build` | Build the production site and search index |
 | `pnpm preview` | Preview the production build |
 
@@ -117,7 +120,7 @@ flowchart LR
 ```
 ````
 
-Diagrams use a modern layout derived from the project accent and switch automatically between light and dark colors. The Mermaid renderer is loaded only on pages that contain a diagram. Include `accTitle` and `accDescr` so the same idea remains available to people using assistive technology.
+Diagrams use the `dagre` layout, the `neo` look, and colors derived from the project accent. They switch automatically between light and dark colors. The explicit layout in `src/scripts/mermaid.ts` preserves the existing diagram placement with Mermaid 12, whose default is ELK. The Mermaid renderer is loaded only on pages that contain a diagram. Include `accTitle` and `accDescr` so the same idea remains available to people using assistive technology.
 
 The included content showcase provides matching English and Japanese examples of a flowchart, sequence diagram, class diagram, and architecture diagram.
 
@@ -132,6 +135,8 @@ $$
 ```
 
 Escape a literal dollar sign as `\$` when it could otherwise be interpreted as math. See the content showcase for rendered inline and display examples.
+
+The KaTeX version is defined once in the `pnpm-workspace.yaml` catalog. Both `package.json` and scoped overrides for `rehype-katex` and Mermaid reference this version so their generated markup matches the site's stylesheet. The overrides extend the integrations' declared KaTeX 0.16 ranges; run `pnpm test` and `pnpm build` after changing them. Remove an override when its integration supports the configured KaTeX version directly.
 
 ## 5. Publish project Notes
 
@@ -181,6 +186,7 @@ The desktop and mobile tables of contents include H2 through H4 in both language
 ## 8. Validate before publishing
 
 ```sh
+pnpm test
 pnpm build
 ```
 
@@ -201,6 +207,8 @@ Production output is written to `dist/` and can be deployed to any static hostin
 │   ├── styles/            # Project theme and layout rules
 │   └── content.config.ts  # Starlight collection and metadata schema
 ├── astro.config.mjs       # Project, locale, sidebar, and code settings
+├── pnpm-workspace.yaml    # Shared KaTeX version, integration overrides, and build scripts
+├── tests/                 # Math rendering and dependency compatibility checks
 ├── AGENTS.md              # Documentation rules for AI coding agents
 ├── LICENSE                # MIT license terms
 └── package.json

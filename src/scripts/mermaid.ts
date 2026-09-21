@@ -43,6 +43,8 @@ function getMermaidConfig() {
 		startOnLoad: false,
 		securityLevel: 'strict' as const,
 		suppressErrorRendering: true,
+		// Keep existing diagrams on dagre after Mermaid 12's switch to ELK.
+		layout: 'dagre',
 		look: 'neo' as const,
 		theme: 'base' as const,
 		fontFamily: rootStyles.getPropertyValue('--sl-font').trim(),

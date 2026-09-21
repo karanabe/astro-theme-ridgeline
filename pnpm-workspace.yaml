@@ -1,3 +1,12 @@
 allowBuilds:
   esbuild: true
   sharp: true
+
+catalog:
+  katex: ^0.18.7
+
+# Keep math markup and the site's KaTeX stylesheet on the same version.
+# These integrations still declare KaTeX 0.16; validate with pnpm test.
+overrides:
+  'rehype-katex@7>katex': 'catalog:'
+  'mermaid@12>katex': 'catalog:'

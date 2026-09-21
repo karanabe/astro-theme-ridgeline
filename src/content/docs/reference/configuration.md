@@ -2,7 +2,7 @@
 title: Template configuration
 description: Files and settings intended to be changed when adopting the starter.
 publishedAt: 2026-08-30
-updatedAt: 2026-09-13
+updatedAt: 2026-09-21
 tags:
   - configuration
   - reference
@@ -74,6 +74,14 @@ expressiveCode: {
 ```
 
 `slack-ochin` is used in light mode and `tokyo-night` in dark mode. Starlight UI colors keep frames and controls visually connected to the surrounding page.
+
+## Math and diagrams
+
+`pnpm-workspace.yaml` defines the KaTeX version in a catalog. The direct dependency in `package.json` and overrides for `rehype-katex` and Mermaid all use that version, keeping math markup compatible with `katex/dist/katex.min.css`. These overrides extend the integrations' declared KaTeX 0.16 ranges.
+
+After updating KaTeX or either integration, run `pnpm test` and `pnpm build`, then inspect equations and diagrams in both languages and color modes. Remove an override when its integration supports the configured version directly.
+
+`src/scripts/mermaid.ts` explicitly selects `layout: 'dagre'`, `look: 'neo'`, and `theme: 'base'` with project color tokens. This preserves the existing layout and palette after Mermaid 12 changed its defaults. Mermaid requires Node.js 22.12.0 or later and an ES2024-capable browser, including Safari 17.4 or later. Its renderer is loaded only on pages containing diagrams; Markdown equations are rendered at build time.
 
 ## Page frontmatter
 

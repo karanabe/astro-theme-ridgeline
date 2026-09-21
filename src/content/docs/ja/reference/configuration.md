@@ -2,7 +2,7 @@
 title: テンプレート設定
 description: スターター導入時に変更するファイルと設定の一覧です。
 publishedAt: 2026-08-30
-updatedAt: 2026-09-13
+updatedAt: 2026-09-21
 tags:
   - 設定
   - リファレンス
@@ -74,6 +74,14 @@ expressiveCode: {
 ```
 
 ライトモードでは `slack-ochin`、ダークモードでは `tokyo-night` を使います。StarlightのUIカラーを利用することで、フレームや操作ボタンがページ全体になじみます。
+
+## 数式と図
+
+`pnpm-workspace.yaml` のカタログでKaTeXのバージョンを定義します。`package.json` の直接依存と、`rehype-katex`・Mermaid向けの依存バージョン上書き設定が同じバージョンを参照し、数式のHTMLと `katex/dist/katex.min.css` の互換性を保ちます。この上書き設定は、両パッケージが宣言するKaTeX 0.16系の範囲を拡張します。
+
+KaTeXまたは連携パッケージの更新後は `pnpm test` と `pnpm build` を実行し、日英・ライト／ダーク両モードで数式と図を確認してください。連携パッケージが指定バージョンに直接対応したら、その上書き設定を削除します。
+
+`src/scripts/mermaid.ts` は `layout: 'dagre'`、`look: 'neo'`、`theme: 'base'` とプロジェクトの色トークンを明示的に指定します。Mermaid 12で既定値が変わった後も、既存の配置と配色を維持するためです。MermaidにはNode.js 22.12.0以降とES2024に対応するブラウザーが必要です。Safariでは17.4以降を使用してください。図の描画処理は図を含むページでのみ読み込み、Markdownの数式はビルド時に描画します。
 
 ## ページのfrontmatter
 

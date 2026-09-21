@@ -18,6 +18,8 @@ pnpm dev
 
 The development server runs in the background at `http://localhost:4321` by default.
 
+The mobile documentation menu uses the browser's native Popover API. [Starlight 0.42](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md#0420) requires Chrome/Edge 116+, Firefox 125+, or Safari 17+.
+
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Start the development server in background mode |

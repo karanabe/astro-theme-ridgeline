@@ -252,7 +252,7 @@ h1#_top {
 	}
 
 	.standalone-menu > summary,
-	starlight-menu-button button {
+	.sl-menu-button {
 		border: 1px solid var(--sl-color-hairline-light);
 		border-radius: 0.6rem;
 		background: var(--sl-color-bg);

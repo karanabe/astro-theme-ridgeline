@@ -7,15 +7,19 @@
 	--sl-content-pad-x: clamp(1.15rem, 3vw, 2.5rem);
 	--sl-content-gap-y: 1.1rem;
 	--sl-line-height: 1.78;
-	--sl-line-height-headings: 1.24;
+	--sl-line-height-headings: 1.4;
 	--sl-text-h1: clamp(2rem, 4vw, 2.55rem);
 	--sl-text-h2: clamp(1.55rem, 3vw, 1.95rem);
 	--sl-text-h3: clamp(1.25rem, 2vw, 1.45rem);
+	--sl-text-h4: 1.1875rem;
+	--sl-text-h5: 1.0625rem;
+	--sl-text-h6: 1rem;
 	--project-content-radius: 0.75rem;
 }
 
 :root:lang(ja) {
 	--sl-text-h1: clamp(1.75rem, 4vw, 2.55rem);
+	--sl-line-height-headings: 1.6;
 }
 
 body {
@@ -29,38 +33,93 @@ body {
 	backdrop-filter: blur(16px);
 }
 
+/* The mobile contents bar shares the translucent nav surface while scrolling. */
+mobile-starlight-toc nav {
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+}
+
 h1#_top {
 	font-weight: 650;
 	letter-spacing: -0.035em;
 	text-wrap: balance;
 }
 
-.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+.sl-markdown-content {
+	--sl-content-gap-y: 1.35rem;
+	--sl-line-height: 1.9;
+	line-height: var(--sl-line-height);
+}
+
+.sl-markdown-content:lang(ja) {
+	--sl-line-height: 2;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
 	font-weight: 650;
-	letter-spacing: -0.022em;
+	letter-spacing: -0.015em;
 	text-wrap: balance;
 }
 
-.sl-markdown-content :is(p, li):not(:where(.not-content *)) {
+.sl-markdown-content :is(p, li, dd):not(:where(.not-content *)) {
 	text-wrap: pretty;
+	overflow-wrap: anywhere;
 }
 
 .sl-markdown-content p + p:not(:where(.not-content *)) {
 	margin-top: 1.5rem;
 }
 
+/* Starlight wraps anchored headings, so the section gap belongs on the wrapper. */
+.sl-markdown-content :is(.sl-heading-wrapper, h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+	--project-heading-gap: 1.75rem;
+}
+
+.sl-markdown-content :is(.level-h1, .level-h2, h1, h2):not(:where(.not-content *)) {
+	--project-heading-gap: clamp(2.5rem, 5vw, 3.25rem);
+}
+
+.sl-markdown-content :is(.level-h3, h3):not(:where(.not-content *)) {
+	--project-heading-gap: clamp(2rem, 4vw, 2.5rem);
+}
+
+.sl-markdown-content * + :is(.sl-heading-wrapper, h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+	margin-top: var(--project-heading-gap);
+}
+
 .sl-markdown-content
-	:not(h1, h2, h3, h4, h5, h6)
-	+ :is(h2, h3, h4):not(:where(.not-content *)) {
-	margin-top: 2em;
+	:is(.sl-heading-wrapper, h1, h2, h3, h4, h5, h6)
+	+ :is(.sl-heading-wrapper, h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+	margin-top: 1.5rem;
+}
+
+.sl-markdown-content
+	:is(.sl-heading-wrapper, h1, h2, h3, h4, h5, h6)
+	+ :not(.sl-heading-wrapper, h1, h2, h3, h4, h5, h6, :where(.not-content *)) {
+	margin-top: 0.9rem;
+}
+
+/* Tab controls and Steps keep their component spacing. */
+.sl-markdown-content :is(ul, ol):not(.sl-steps, [role='tablist']) > li + li:not(:where(.not-content *)) {
+	margin-top: 0.5rem;
+}
+
+.sl-markdown-content li > :is(ul, ol):not(:where(.not-content *)) {
+	margin-top: 0.6rem;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	padding-block: 0.75rem;
+	line-height: 1.75;
+	vertical-align: top;
 }
 
 /* Japanese headings need their own spacing; body and reference text retain their size. */
 :lang(ja) h1#_top,
-:lang(ja) .sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)),
+:lang(ja) .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)),
 :lang(ja) :is(.landing-intro h2, .landing-workflow h2, .landing-principles h3) {
 	letter-spacing: normal;
-	line-height: 1.5;
+	line-height: var(--sl-line-height-headings);
 	line-break: strict;
 	overflow-wrap: anywhere;
 	/* Browsers that support phrase analysis can avoid splitting Japanese words. */
@@ -335,8 +394,28 @@ h1#_top {
 }
 
 .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
-	border: 1px solid var(--sl-color-hairline-light);
-	border-radius: 0.35rem;
+	border: 0;
+	border-radius: 0.2em;
+	box-shadow: inset 0 0 0 1px var(--sl-color-hairline-light);
+	padding: 0.1em 0.3em;
+	margin: 0;
+	font-size: 0.9375em;
+	line-height: inherit;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6) code:not(:where(.not-content *)) {
+	background: transparent;
+	box-shadow: none;
+	padding: 0;
+	font-size: inherit;
+}
+
+.sl-markdown-content a code:not(:where(.not-content *)) {
+	color: inherit;
 }
 
 /* Source Han Code JP's italic faces keep Japanese glyphs upright. Expose only

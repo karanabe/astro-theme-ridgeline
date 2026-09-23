@@ -110,7 +110,7 @@ Set `draft: true` to keep a Markdown or MDX page out of production builds. Starl
 
 `publishedAt`, `updatedAt`, and `tags` are optional. Regular pages show the description below the title, followed by a small metadata row when dates or tags are provided. The row uses `updatedAt`, falling back to `publishedAt`, and shows up to three tags directly; four or more tags are collapsed behind a tag count. Splash pages omit the metadata row. Dates and tags are also retained in the page's HTML metadata. Use ISO dates and keep tag spellings consistent within each language.
 
-Use `.md` for ordinary pages. Use `.mdx` when importing a Starlight component such as `Steps`, `Tabs`, or `TabItem`. The included content showcase demonstrates procedures, tabs, asides, equations, diagrams, tables, code titles, highlighted lines, and diffs.
+Use `.md` for ordinary pages. Use `.mdx` when importing a Starlight component such as `Steps`, `Tabs`, or `TabItem`. The included content showcase demonstrates procedures, tabs, asides, equations, diagrams, tables, code titles, highlighted lines, and diffs. The paired [long-form reading sample](./src/content/docs/guides/reading-sample.md) and [Japanese version](./src/content/docs/ja/guides/reading-sample.md) show how longer paragraphs and terminal examples read together before you replace the sample content.
 
 Add a Mermaid diagram to either format with a fenced `mermaid` block:
 
@@ -183,6 +183,8 @@ Use stable, descriptive filenames. Moving a content file changes its public URL 
 Both languages share the same local font stack: Inter Variable, Inter, system UI fonts, then Segoe UI Variable and Segoe UI. Japanese body text uses the browser and operating system's fallback. Blockquotes select Source Han Code JP's local upright faces for Japanese characters when installed, allowing synthesized italics because that family's italic faces leave Japanese glyphs upright. Other characters and systems without that font use the shared stack. Code has a separate monospace stack, starting with SFMono-Regular and Consolas. No font files are bundled or downloaded; installed fonts and browser settings determine the rendered faces.
 
 Japanese headings use language-specific spacing and line height. For a short hero title, an optional `<wbr>` in `hero.title` marks a natural phrase boundary without forcing a line break on every screen size.
+
+Article text uses a line height of 1.9 in English and 2 in Japanese. Separate spacing for paragraphs, lists, tables, and each heading level helps longer pages remain readable. Section spacing applies to Starlight's heading wrappers as well as plain headings. Long inline code can wrap within prose; fenced terminal blocks retain their horizontal scrolling and the configured syntax themes. The reading sample in Guides is the quickest place to review these choices across a full page.
 
 The desktop and mobile tables of contents include H2 through H4 in both languages. Adjust the heading range with Starlight's `tableOfContents` option in `astro.config.mjs`.
 

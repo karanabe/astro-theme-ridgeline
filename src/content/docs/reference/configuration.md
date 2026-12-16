@@ -56,7 +56,7 @@ const project = {
 
 Set `notes` to `false` to omit the Notes header link, content routes, dedicated tag explorer, and Pagefind entries from development and production builds. The source files stay in place, so setting the value back to `true` restores the feature.
 
-To add a memo, copy one of the eleven paired samples, such as `notes/2026-09/welcome.md`, to the appropriate `YYYY-MM` directory and update its frontmatter and body. Create the Japanese page at the matching relative path. The filename does not need to contain a date. `publishedAt`, not the source directory, controls its position and month in the Notes index. Set the optional `slug` field when the public URL should omit the source month, and add `updatedAt` when an existing note changes meaning.
+To add a memo, copy a paired sample, such as `notes/2026-09/welcome.md`, to the appropriate `YYYY-MM` directory and update its frontmatter and body. Create the Japanese page at the matching relative path. The filename does not need to contain a date. `publishedAt`, not the source directory, controls its position and month in the Notes index. Set the optional `slug` field when the public URL should omit the source month, and add `updatedAt` when an existing note changes meaning.
 
 The right page sidebar on each Notes landing page lists compact `YYYY-MM (count)` rows. Expand a month to see direct links to all of its articles. When a locale has more than ten notes, Previous and Next controls appear below the main list and store the current position in the `?page=` URL parameter. JavaScript-disabled browsers receive the complete list instead. Change `NOTES_PER_PAGE` in `src/components/NotesIndex.astro` to adjust the threshold and page size.
 

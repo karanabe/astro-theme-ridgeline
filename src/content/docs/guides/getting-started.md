@@ -3,7 +3,7 @@ draft: false
 title: Getting started
 description: Run Ridgeline locally, add your project name and logo, and customize both home pages.
 publishedAt: 2026-08-30
-updatedAt: 2026-12-16
+updatedAt: 2026-12-17
 tags:
   - setup
   - beginner
@@ -15,11 +15,11 @@ This site is the sample project. Switch languages to see the same guide in Japan
 
 ## Get the starter
 
-Install Git, [Node.js](https://nodejs.org/) 22.12.0 or later, and [pnpm](https://pnpm.io/installation). To try the [starter repository](https://github.com/karanabe/oss-docs-starter), run the following commands in a directory where you keep projects.
+Install Git, [Node.js](https://nodejs.org/) 22.12.0 or later, and [pnpm](https://pnpm.io/installation). To try the [starter repository](https://github.com/karanabe/astro-theme-ridgeline), run the following commands in a directory where you keep projects.
 
 ```sh title="Terminal"
-git clone https://github.com/karanabe/oss-docs-starter.git
-cd oss-docs-starter
+git clone https://github.com/karanabe/astro-theme-ridgeline.git
+cd astro-theme-ridgeline
 ```
 
 For your own project, create a repository from the template and clone your copy. Run the remaining commands in the directory containing `package.json`.

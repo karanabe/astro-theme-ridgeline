@@ -7,8 +7,8 @@ An [Astro Starlight](https://starlight.astro.build/) template for open-source do
 You'll need Git, [Node.js](https://nodejs.org/) 22.12.0 or later, and [pnpm](https://pnpm.io/installation).
 
 ```sh
-git clone https://github.com/karanabe/oss-docs-starter.git
-cd oss-docs-starter
+git clone https://github.com/karanabe/astro-theme-ridgeline.git
+cd astro-theme-ridgeline
 pnpm install
 pnpm dev
 ```

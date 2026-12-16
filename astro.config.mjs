@@ -10,7 +10,7 @@ import rehypeMermaid from './src/plugins/rehype-mermaid.mjs';
 const project = {
 	title: 'Ridgeline',
 	description: 'An open-source documentation starter in English and Japanese.',
-	repository: 'https://github.com/karanabe/oss-docs-starter',
+	repository: 'https://github.com/karanabe/astro-theme-ridgeline',
 	site: 'https://docs.example.com',
 	features: {
 		// Set to false to omit Notes header navigation, routes, and search entries.

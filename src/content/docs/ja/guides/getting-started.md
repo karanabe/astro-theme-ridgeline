@@ -3,7 +3,7 @@ draft: false
 title: はじめに
 description: Ridgeline を手元で起動し、プロジェクト名とロゴを設定して、英語と日本語のトップページを作ります。
 publishedAt: 2026-08-30
-updatedAt: 2026-12-16
+updatedAt: 2026-12-17
 tags:
   - セットアップ
   - 初心者
@@ -15,11 +15,11 @@ sidebar:
 
 ## テンプレートを取得する
 
-Git、[Node.js](https://nodejs.org/) 22.12.0 以降、[pnpm](https://pnpm.io/installation) を用意します。[テンプレートのリポジトリ](https://github.com/karanabe/oss-docs-starter)を試すには、プロジェクトを保存したいディレクトリで次のコマンドを実行します。
+Git、[Node.js](https://nodejs.org/) 22.12.0 以降、[pnpm](https://pnpm.io/installation) を用意します。[テンプレートのリポジトリ](https://github.com/karanabe/astro-theme-ridgeline)を試すには、プロジェクトを保存したいディレクトリで次のコマンドを実行します。
 
 ```sh title="ターミナル"
-git clone https://github.com/karanabe/oss-docs-starter.git
-cd oss-docs-starter
+git clone https://github.com/karanabe/astro-theme-ridgeline.git
+cd astro-theme-ridgeline
 ```
 
 自分のプロジェクトで使う場合は、テンプレートからリポジトリを作成し、そちらをクローンしてください。以降のコマンドは `package.json` があるディレクトリで実行します。

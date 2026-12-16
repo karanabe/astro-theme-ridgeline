@@ -3,7 +3,7 @@ draft: false
 title: テンプレート設定
 description: スターター導入時に変更するファイルと設定の一覧です。
 publishedAt: 2026-08-30
-updatedAt: 2026-09-21
+updatedAt: 2026-12-16
 tags:
   - 設定
   - リファレンス
@@ -19,12 +19,16 @@ sidebar:
 | --- | --- | --- |
 | プロジェクト名 | `astro.config.mjs` | ヘッダー、メタデータ、ブラウザータイトル |
 | リポジトリURL | `astro.config.mjs` | GitHubリンク、ページ編集リンク |
+| ロゴとファビコン | `public/favicon.svg` | ヘッダーとブラウザーのタブ |
+| 表紙の風景 | `src/assets/ridge-day.png`、`src/assets/ridge-night.png` | トップページとデスクトップのサイドバー下部 |
 | サイトURL | `astro.config.mjs` | 正規URLとサイトマップのURL |
 | アクセント色相 | `src/styles/theme.css` | ライト・ダーク両モードのアクセント配色 |
 | レイアウト規則 | `src/styles/site.css` | 文字組み、余白、ナビゲーション、ランディングページ |
 | ナビゲーション | `astro.config.mjs` | サイドバーのグループとラベル |
 | Notes機能 | `astro.config.mjs` | Notesのヘッダーナビゲーション、ルート、検索対象 |
 | ページメタデータ | `src/content.config.ts` | 公開日、更新日、タグ |
+
+`project.title` は両言語で共通です。`project.repository` を変更するときは、`editLink.baseUrl` の `master` も対象ブランチに合わせてください。トップページの見出しとリンクは、両言語の `index.mdx` で編集します。`hero.title` の `<span>` で囲んだ部分は、アクセント色で次の行に表示されます。Notes を無効にすると、トップページのノートへのリンクはタグ検索に切り替わります。
 
 ページ内の目次には、日英ともにH2からH4までの見出しを表示します。表示する範囲は、`astro.config.mjs` 内のStarlight設定にある `tableOfContents.minHeadingLevel` と `tableOfContents.maxHeadingLevel` で指定します。モバイルの目次にも同じ見出しを表示します。
 

@@ -3,7 +3,7 @@ draft: false
 title: Template configuration
 description: Files and settings intended to be changed when adopting the starter.
 publishedAt: 2026-08-30
-updatedAt: 2026-09-21
+updatedAt: 2026-12-16
 tags:
   - configuration
   - reference
@@ -19,12 +19,16 @@ The starter keeps project-specific choices in a few visible locations. Change th
 | --- | --- | --- |
 | Project title | `astro.config.mjs` | Header, metadata, and browser title |
 | Repository URL | `astro.config.mjs` | GitHub and page edit links |
+| Logo and favicon | `public/favicon.svg` | Header and browser tab |
+| Landscape | `src/assets/ridge-day.png` and `src/assets/ridge-night.png` | Home page and desktop sidebar |
 | Site URL | `astro.config.mjs` | Canonical metadata and sitemap URLs |
 | Accent hue | `src/styles/theme.css` | Accent palette in light and dark modes |
 | Layout rules | `src/styles/site.css` | Typography, spacing, navigation, and landing page |
 | Navigation | `astro.config.mjs` | Sidebar groups and labels |
 | Notes feature | `astro.config.mjs` | Notes header navigation, routes, and search entries |
 | Page metadata | `src/content.config.ts` | Publication dates, update dates, and tags |
+
+Both languages use `project.title`. When changing `project.repository`, replace `master` in `editLink.baseUrl` with your branch name. Edit the home page headings and links in both `index.mdx` files. A `<span>` in `hero.title` starts a new line in the accent color. When Notes is disabled, the home page links to the tag explorer in its place.
 
 The in-page table of contents includes H2 through H4 headings in both languages. Set this range with `tableOfContents.minHeadingLevel` and `tableOfContents.maxHeadingLevel` in the Starlight configuration in `astro.config.mjs`. The same headings appear in the mobile table of contents.
 

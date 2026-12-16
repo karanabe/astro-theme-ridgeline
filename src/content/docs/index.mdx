@@ -1,69 +1,57 @@
 ---
 draft: false
-title: Documentation that respects your readers
-description: A polished, multilingual documentation starter for open-source projects.
+title: Open-source documentation starter
+description: Set up a searchable Astro Starlight site with guides and project notes in English and Japanese.
 publishedAt: 2026-08-30
-updatedAt: 2026-08-30
+updatedAt: 2026-12-16
 tags:
   - documentation
   - multilingual
 template: splash
 hero:
-  title: Build docs<wbr> people enjoy using.
-  tagline: A fast, focused starting point for open-source documentation—designed for clarity in English and Japanese.
+  title: Docs worth <span>exploring.</span>
+  tagline: An open-source Astro Starlight template for docs in English and Japanese.
   actions:
-    - text: Start reading
+    - text: Get started
       link: /guides/getting-started/
       icon: right-arrow
-    - text: View the showcase
+    - text: View showcase
       link: /guides/showcase/
       icon: open-book
-      variant: minimal
+      variant: secondary
 ---
 
-<div class="landing-shell not-content">
-  <section class="landing-intro" aria-labelledby="landing-intro-title">
-    <p class="landing-eyebrow">Ready for the next release</p>
-    <h2 id="landing-intro-title">Everything a small project needs. Nothing it does not.</h2>
-    <p>
-      Give contributors a direct path from discovery to their first successful change.
-      The starter includes intentional navigation, accessible defaults, bilingual routes,
-      and code examples that feel at home in both color modes.
-    </p>
-  </section>
+import SectionLink from '../../components/SectionLink.astro';
 
-  <div class="landing-principles" aria-label="Documentation principles">
-    <section>
-      <span aria-hidden="true">01</span>
-      <h3>Find the answer</h3>
-      <p>Task-oriented guides and compact reference pages keep navigation predictable.</p>
-    </section>
-    <section>
-      <span aria-hidden="true">02</span>
-      <h3>Read without friction</h3>
-      <p>Measured line length, calm spacing, and soft active states put content first.</p>
-    </section>
-    <section>
-      <span aria-hidden="true">03</span>
-      <h3>Ship in two languages</h3>
-      <p>English lives at the root, with matching Japanese pages under <code>/ja/</code>.</p>
-    </section>
+<nav class="landing-links not-content" aria-label="Explore the documentation">
+  <SectionLink icon="guide" title="Guides" href="/guides/reading-sample/">
+    Follow a documentation change from first draft to production build.
+  </SectionLink>
+  <SectionLink icon="terminal" title="Reference" href="/reference/configuration/">
+    Look up project settings, page metadata, and theme options.
+  </SectionLink>
+  {__PROJECT_NOTES_ENABLED__ ? (
+    <SectionLink icon="notes" title="Project notes" href="/notes/">
+      Catch up on releases, design decisions, and contributor tips.
+    </SectionLink>
+  ) : (
+    <SectionLink icon="notes" title="Topics" href="/tags/">
+      Browse guides and reference pages by tag or keyword.
+    </SectionLink>
+  )}
+</nav>
+
+<section class="landing-setup">
+  <div>
+    ## Run locally
+
+    Run these commands with [pnpm](https://pnpm.io/) in the project directory. Open the local URL printed in your terminal.
+
+    [Customize your site](/guides/getting-started/)
   </div>
 
-  <section class="landing-workflow" aria-labelledby="landing-workflow-title">
-    <div>
-      <p class="landing-eyebrow">A short path to useful</p>
-      <h2 id="landing-workflow-title">Write, preview, publish.</h2>
-      <p>Every content file becomes a static, searchable page with no client framework required.</p>
-      <a href="/guides/getting-started/">Open the setup guide <span aria-hidden="true">→</span></a>
-    </div>
-    <pre aria-label="Example documentation workflow"><code>{`$ pnpm install
-$ pnpm dev
-✓ docs ready at localhost:4321
-
-src/content/docs/
-├── guides/
-├── reference/
-└── ja/`}</code></pre>
-  </section>
-</div>
+  ```sh title="Terminal"
+  pnpm install
+  pnpm dev
+  ```
+</section>

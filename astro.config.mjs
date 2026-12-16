@@ -8,9 +8,9 @@ import rehypeMermaid from './src/plugins/rehype-mermaid.mjs';
 
 // Update these values when adopting the template for a project.
 const project = {
-	title: 'Project Docs',
-	description: 'Clear, practical documentation for an open-source project.',
-	repository: 'https://github.com/your-name/your-project',
+	title: 'Ridgeline',
+	description: 'An open-source documentation starter in English and Japanese.',
+	repository: 'https://github.com/karanabe/oss-docs-starter',
 	site: 'https://docs.example.com',
 	features: {
 		// Set to false to omit Notes header navigation, routes, and search entries.
@@ -34,10 +34,8 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: {
-				en: project.title,
-				ja: 'プロジェクトドキュメント',
-			},
+			title: project.title,
+			logo: { src: './public/favicon.svg' },
 			description: project.description,
 			locales: {
 				root: { label: 'English', lang: 'en' },
@@ -45,7 +43,7 @@ export default defineConfig({
 			},
 			social: [{ icon: 'github', label: 'GitHub', href: project.repository }],
 			editLink: {
-				baseUrl: `${project.repository}/edit/main/`,
+				baseUrl: `${project.repository}/edit/master/`,
 			},
 			customCss: [
 				'katex/dist/katex.min.css',

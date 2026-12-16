@@ -1,6 +1,6 @@
-# Project documentation
+# Ridgeline
 
-A polished Astro Starlight starter for an open-source project's documentation. It ships with an English root site, matching Japanese routes, an optional Notes section, separate tag explorers for documentation and Notes, a configurable accent color, KaTeX equations, Mermaid diagrams, fast system fonts, and code blocks styled with Slack Ochin and Tokyo Night.
+Ridgeline is an Astro Starlight documentation template for open-source projects. Its illustrated cover changes from daylight to moonlight with the reader’s theme. It ships with an English root site, matching Japanese routes, an optional Notes section, separate tag explorers for documentation and Notes, a configurable accent color, KaTeX equations, Mermaid diagrams, fast system fonts, and code blocks styled with Slack Ochin and Tokyo Night.
 
 Use this README as the documentation setup guide after creating a project from the template.
 
@@ -38,9 +38,9 @@ Edit the `project` object at the top of `astro.config.mjs`:
 
 ```js
 const project = {
-  title: 'Project Docs',
-  description: 'Clear, practical documentation for an open-source project.',
-  repository: 'https://github.com/your-name/your-project',
+  title: 'Ridgeline',
+  description: 'An open-source documentation starter in English and Japanese.',
+  repository: 'https://github.com/karanabe/oss-docs-starter',
   site: 'https://docs.example.com',
   features: {
     notes: true,
@@ -48,9 +48,9 @@ const project = {
 };
 ```
 
-Also update the Japanese title in the same file. The repository URL is used for the header's GitHub link and page edit links. The site URL is used for canonical metadata and the sitemap; replace the reserved `example.com` address before publishing.
+The header uses `project.title` for both languages. Replace the template repository URL with your own for the GitHub and page edit links. Set the branch in `editLink.baseUrl` to your default branch (the starter uses `master`). Replace the reserved `example.com` address with your public site URL for canonical metadata and the sitemap.
 
-Rename the package in `package.json`, and replace `public/favicon.svg` if the project has its own mark.
+Rename the package in `package.json`, and replace `public/favicon.svg` to update both the header logo and the browser tab icon.
 
 ## 3. Choose a project color
 
@@ -58,11 +58,17 @@ Change one value near the top of `src/styles/theme.css`:
 
 ```css
 :root {
-  --project-accent-hue: 258;
+  --project-accent-hue: 226;
 }
 ```
 
-Suggested hue values include `215` for blue, `258` for violet, `330` for pink, `160` for green, and `28` for orange. The file derives accessible light and dark accent roles from this value. Check contrast again if you also change saturation or lightness.
+Suggested hue values include `226` for blue, `258` for violet, `330` for pink, `160` for green, and `28` for orange. This sets the accent for links, buttons, navigation, and the highlighted line of the home page title. Check text and button contrast in both themes after changing the palette. The illustrations keep their own colors.
+
+### Customize the cover
+
+Edit `src/content/docs/index.mdx` and `src/content/docs/ja/index.mdx` together. Set `hero.title`, `hero.tagline`, and `hero.actions` in frontmatter. A short phrase inside `<span>` starts a second line in the accent color. Update the `SectionLink` destinations and text below the hero when replacing the sample pages. Disabling Notes automatically swaps its link for the documentation tag explorer.
+
+Replace `src/assets/ridge-day.png` and `ridge-night.png` to change the landscape on the cover and at the foot of the desktop sidebar. Both files are 720 × 270 pixels. Keep the left side clear for the heading and place the main subject toward the right so it stays visible on phones. Adjust the background and image variables in `src/styles/theme.css` if the new artwork uses a different sky color or file format. The three section icons live alongside the landscapes in `src/assets/`.
 
 ## 4. Write content in both languages
 
@@ -184,7 +190,7 @@ Both languages share the same local font stack: Inter Variable, Inter, system UI
 
 Japanese headings use language-specific spacing and line height. For a short hero title, an optional `<wbr>` in `hero.title` marks a natural phrase boundary without forcing a line break on every screen size.
 
-Article text uses a line height of 1.9 in English and 2 in Japanese. Separate spacing for paragraphs, lists, tables, and each heading level helps longer pages remain readable. Section spacing applies to Starlight's heading wrappers as well as plain headings. Long inline code can wrap within prose; fenced terminal blocks retain their horizontal scrolling and the configured syntax themes. The reading sample in Guides is the quickest place to review these choices across a full page.
+Article text uses a maximum width of 43rem and a line height of 1.8 in English and 2 in Japanese. Separate spacing for paragraphs, lists, tables, and each heading level helps longer pages remain readable. Section spacing applies to Starlight's heading wrappers as well as plain headings. Long inline code can wrap within prose; fenced terminal blocks retain their horizontal scrolling and the configured syntax themes. The reading sample in Guides is the quickest place to review these choices across a full page.
 
 The desktop and mobile tables of contents include H2 through H4 in both languages. Adjust the heading range with Starlight's `tableOfContents` option in `astro.config.mjs`.
 
@@ -205,7 +211,8 @@ Production output is written to `dist/` and can be deployed to any static hostin
 .
 ├── public/                 # Static files such as the favicon
 ├── src/
-│   ├── components/        # Header metadata, navigation, Notes, and tag explorer UI
+│   ├── assets/            # Day and night landscapes and section icons
+│   ├── components/        # Header metadata, navigation, section links, Notes, and tag explorer UI
 │   ├── content/docs/      # English and Japanese documentation
 │   ├── plugins/           # Markdown transformations, including Mermaid fences
 │   ├── scripts/           # Browser-side Mermaid rendering and theme syncing

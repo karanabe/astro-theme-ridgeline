@@ -1,9 +1,9 @@
 ---
 draft: false
 title: Getting started
-description: Adapt the documentation starter to your open-source project.
+description: Preview the site, customize its name and colors, and build it for publication.
 publishedAt: 2026-08-30
-updatedAt: 2026-09-13
+updatedAt: 2026-12-16
 tags:
   - setup
   - beginner
@@ -11,22 +11,22 @@ sidebar:
   order: 1
 ---
 
-This starter is intentionally small. Customize the project identity, choose an accent color, and then replace the sample content with the paths your readers need most.
+Create a repository from the template. Run the commands below in the directory containing `package.json`.
 
 :::note[Before you publish]
-The repository URL and project title are placeholders. Update them before deploying the site.
+Replace the sample name “Ridgeline”, the template repository URL, and the example site URL with your own values.
 :::
 
 ## Install dependencies
 
-The project uses [pnpm](https://pnpm.io/) and requires a current Node.js release supported by Astro.
+Use Node.js 22.12.0 or later and [pnpm](https://pnpm.io/).
 
 ```sh title="Terminal"
 pnpm install
 pnpm dev
 ```
 
-The development server runs in the background. Use `pnpm dev:status`, `pnpm dev:logs`, and `pnpm dev:stop` to inspect or stop it.
+The server runs in the background. Open the URL shown in the terminal and visit `/ja/` to check the Japanese version. Use `pnpm dev:status`, `pnpm dev:logs`, and `pnpm dev:stop` to inspect or stop it.
 
 ## Set the project identity
 
@@ -46,6 +46,8 @@ const project = {
 
 The metadata values drive the browser title, description metadata, canonical URL, sitemap, GitHub link, and edit links. Set `features.notes` to `false` when the project does not need a Notes section.
 
+The header uses `project.title` in both languages. Set the branch in `editLink.baseUrl` to match your repository and replace `public/favicon.svg` with your logo.
+
 ## Choose the accent color
 
 Edit the single `--project-accent-hue` value near the top of `src/styles/theme.css`.
@@ -59,6 +61,8 @@ Edit the single `--project-accent-hue` value near the top of `src/styles/theme.c
 The light and dark palettes, navigation highlights, links, and landing-page details are derived from this hue.
 
 ## Replace the sample content
+
+Start with the heading, description, and links in `src/content/docs/index.mdx` and `src/content/docs/ja/index.mdx`. See [template configuration](/reference/configuration/) for the cover images and navigation settings.
 
 English is served from the site root. Japanese pages use the same relative path inside `src/content/docs/ja/`:
 

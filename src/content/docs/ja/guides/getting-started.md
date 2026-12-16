@@ -1,9 +1,9 @@
 ---
 draft: false
 title: はじめに
-description: ドキュメントスターターをOSSプロジェクト向けに設定します。
+description: 手元でサイトを起動し、プロジェクト名や配色を変更して、公開用のファイルを作成します。
 publishedAt: 2026-08-30
-updatedAt: 2026-09-13
+updatedAt: 2026-12-16
 tags:
   - セットアップ
   - 初心者
@@ -11,22 +11,22 @@ sidebar:
   order: 1
 ---
 
-このスターターは意図的に小さく保たれています。プロジェクト情報とアクセントカラーを設定してから、読者が必要とする導線に合わせてサンプルを置き換えてください。
+このテンプレートから作成したリポジトリを開き、`package.json` があるディレクトリで作業します。
 
 :::note[公開前の確認]
-リポジトリURLとプロジェクト名はプレースホルダーです。デプロイ前に必ず変更してください。
+公開前にサンプル名の「Ridgeline」、テンプレートのリポジトリ URL、サイト URL を自分のプロジェクトのものに変更してください。
 :::
 
 ## 依存関係をインストールする
 
-このプロジェクトは [pnpm](https://pnpm.io/) と、Astroがサポートする現行のNode.jsを使用します。
+Node.js 22.12.0 以降と [pnpm](https://pnpm.io/) を使います。
 
 ```sh title="ターミナル"
 pnpm install
 pnpm dev
 ```
 
-開発サーバーはバックグラウンドで動作します。状態確認、ログ表示、停止には `pnpm dev:status`、`pnpm dev:logs`、`pnpm dev:stop` を使います。
+開発サーバーはバックグラウンドで動作します。ターミナルに表示された URL を開き、日本語版はパスに `/ja/` を指定して確認します。状態確認、ログ表示、停止には `pnpm dev:status`、`pnpm dev:logs`、`pnpm dev:stop` を使います。
 
 ## プロジェクト情報を設定する
 
@@ -46,6 +46,8 @@ const project = {
 
 プロジェクト情報は、ブラウザーのタイトル、説明メタデータ、正規URL、サイトマップ、GitHubリンク、編集リンクに使われます。Notesセクションが不要なプロジェクトでは、`features.notes` を `false` にしてください。
 
+両言語のヘッダーに `project.title` が表示されます。`editLink.baseUrl` の `master` を対象のブランチ名に変更し、`public/favicon.svg` を自分のロゴに差し替えてください。
+
 ## アクセントカラーを選ぶ
 
 `src/styles/theme.css` の先頭付近にある `--project-accent-hue` だけを変更します。
@@ -59,6 +61,8 @@ const project = {
 ライト・ダーク両方の配色、ナビゲーションのハイライト、リンク、ランディングページの装飾が、この色相から生成されます。
 
 ## サンプルコンテンツを置き換える
+
+まず `src/content/docs/index.mdx` と `src/content/docs/ja/index.mdx` で、トップページの見出し、説明、リンクを編集します。[テンプレート設定](/ja/reference/configuration/)で表紙の画像やナビゲーションの設定箇所を確認できます。
 
 英語はサイトのルートで公開されます。日本語は `src/content/docs/ja/` 内に同じ相対パスで配置します。
 

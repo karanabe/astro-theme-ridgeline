@@ -1,7 +1,7 @@
 ---
 draft: false
 title: はじめに
-description: 手元でサイトを起動し、プロジェクト名や配色を変更して、公開用のファイルを作成します。
+description: Ridgeline を手元で起動し、プロジェクト名とロゴを設定して、英語と日本語のトップページを作ります。
 publishedAt: 2026-08-30
 updatedAt: 2026-12-16
 tags:
@@ -11,31 +11,44 @@ sidebar:
   order: 1
 ---
 
-このテンプレートから作成したリポジトリを開き、`package.json` があるディレクトリで作業します。
+このサイト自体がテンプレートの使用例です。言語を切り替えると、このガイドの英語版を読めます。[トップページ](/ja/)でテーマを切り替えると、表紙の風景が昼と夜で変わります。
 
-:::note[公開前の確認]
-公開前にサンプル名の「Ridgeline」、テンプレートのリポジトリ URL、サイト URL を自分のプロジェクトのものに変更してください。
-:::
+## テンプレートを取得する
 
-## 依存関係をインストールする
+Git、[Node.js](https://nodejs.org/) 22.12.0 以降、[pnpm](https://pnpm.io/installation) を用意します。[テンプレートのリポジトリ](https://github.com/karanabe/oss-docs-starter)を試すには、プロジェクトを保存したいディレクトリで次のコマンドを実行します。
 
-Node.js 22.12.0 以降と [pnpm](https://pnpm.io/) を使います。
+```sh title="ターミナル"
+git clone https://github.com/karanabe/oss-docs-starter.git
+cd oss-docs-starter
+```
+
+自分のプロジェクトで使う場合は、テンプレートからリポジトリを作成し、そちらをクローンしてください。以降のコマンドは `package.json` があるディレクトリで実行します。
+
+## 両言語のページを確認する
 
 ```sh title="ターミナル"
 pnpm install
 pnpm dev
 ```
 
-開発サーバーはバックグラウンドで動作します。ターミナルに表示された URL を開き、日本語版はパスに `/ja/` を指定して確認します。状態確認、ログ表示、停止には `pnpm dev:status`、`pnpm dev:logs`、`pnpm dev:stop` を使います。
+ターミナルに表示された URL を開きます。既定の URL は `http://localhost:4321/` です。英語版は `/`、日本語版は `/ja/` で開けます。スマートフォンではメニューから言語とテーマを切り替えられます。
+
+開発サーバーはバックグラウンドで動作します。起動したままファイルを編集できます。
+
+| 操作 | コマンド |
+| --- | --- |
+| 起動状態と URL を確認する | `pnpm dev:status` |
+| ページが開かないときにログを読む | `pnpm dev:logs` |
+| 作業が終わったら停止する | `pnpm dev:stop` |
 
 ## プロジェクト情報を設定する
 
-`astro.config.mjs` を開き、`project` オブジェクトの値を変更します。
+`astro.config.mjs` の先頭付近にある `project` オブジェクトを編集します。以下の名前、説明、URL は記入例です。`repository` にはドキュメントを管理するリポジトリ、`site` にはサイトの公開先を指定してください。
 
 ```js title="astro.config.mjs"
 const project = {
   title: 'Acme CLI Docs',
-  description: 'Command-line tools for dependable release automation.',
+  description: 'Install and use the Acme command-line tools.',
   repository: 'https://github.com/acme/acme-cli',
   site: 'https://docs.acme.example',
   features: {
@@ -44,43 +57,30 @@ const project = {
 };
 ```
 
-プロジェクト情報は、ブラウザーのタイトル、説明メタデータ、正規URL、サイトマップ、GitHubリンク、編集リンクに使われます。Notesセクションが不要なプロジェクトでは、`features.notes` を `false` にしてください。
+- `editLink.baseUrl` のブランチ名を既定のブランチに合わせます。たとえば `main` なら、`/edit/master/` を `/edit/main/` に変更します。
+- 日付付きのお知らせが不要なら `features.notes` を `false` にします。トップページの Notes へのリンクが[ドキュメントのタグ検索](/ja/tags/)に切り替わります。
+- `package.json` の `name` を変更し、`public/favicon.svg` を自分のロゴに差し替えます。
 
-両言語のヘッダーに `project.title` が表示されます。`editLink.baseUrl` の `master` を対象のブランチ名に変更し、`public/favicon.svg` を自分のロゴに差し替えてください。
+両言語のページを再読み込みし、ヘッダーの名前とロゴを確認します。GitHub アイコンとこのページの編集リンクから、自分のリポジトリが開くことも確かめます。
 
-## アクセントカラーを選ぶ
+## 表紙をカスタマイズする
 
-`src/styles/theme.css` の先頭付近にある `--project-accent-hue` だけを変更します。
+`src/content/docs/index.mdx` と `src/content/docs/ja/index.mdx` を一緒に編集します。ヘッダーには共通の `project.title` が表示されます。トップページの文言は言語ごとに設定できます。
+
+1. ページの `title` と `description` を翻訳し、`hero.title` と `hero.tagline` を設定します。たとえば `Acme <span>CLI</span>` と書くと、2 行目に「CLI」がアクセントカラーで表示されます。
+2. `hero.actions` のボタンと、その下の `SectionLink` の文言とリンク先を変更します。日本語版では対応する `/ja/` 以下のページにリンクします。
+3. `src/styles/theme.css` の既存の `:root` にある `--project-accent-hue` を変更します。ここでは既定の青（`226`）を紫に変えてみます。
 
 ```css title="src/styles/theme.css"
 :root {
-  --project-accent-hue: 215; /* blue */
+  --project-accent-hue: 258;
 }
 ```
 
-ライト・ダーク両方の配色、ナビゲーションのハイライト、リンク、ランディングページの装飾が、この色相から生成されます。
+ライト・ダーク両モードでリンクとボタンの見やすさを確認します。イラストの色は変わりません。風景の差し替えやナビゲーションの変更方法は[テンプレート設定](/ja/reference/configuration/)にまとめています。
 
-## サンプルコンテンツを置き換える
+## 最初のページを追加する
 
-まず `src/content/docs/index.mdx` と `src/content/docs/ja/index.mdx` で、トップページの見出し、説明、リンクを編集します。[テンプレート設定](/ja/reference/configuration/)で表紙の画像やナビゲーションの設定箇所を確認できます。
+[英語と日本語でガイドを書く](/ja/guides/writing-pages/)の手順で、対になる Markdown ファイルを作成します。[コンテンツ表示サンプル](/ja/guides/showcase/)には、ページにコピーして使えるタブ、数式、図の記述例があります。
 
-英語はサイトのルートで公開されます。日本語は `src/content/docs/ja/` 内に同じ相対パスで配置します。
-
-```text title="対応する翻訳ページ"
-src/content/docs/guides/installation.md
-src/content/docs/ja/guides/installation.md
-```
-
-通常のコンテンツには `.md`、StarlightやAstroのコンポーネントが必要なページには `.mdx` を使います。言語切り替えで対応ページを結べるよう、ファイル名を揃えてください。
-
-## 公開前にビルドする
-
-```sh title="ターミナル"
-pnpm build
-```
-
-静的な出力は `dist/` に生成されます。本番ビルドでは、両言語の検索インデックスも作成されます。
-
-:::tip[表示をまとめて確認する]
-置き換える前に[コンポーネントとコードの表示サンプル](/ja/guides/showcase/)を開いてください。文字組み、余白、ナビゲーション、シンタックステーマ、よく使う記法を1ページで確認できます。
-:::
+`pnpm build` を実行すると `dist/` に静的サイトが生成されます。公開前に[本番ビルドのプレビューと公開設定](/ja/guides/publishing/)を確認してください。

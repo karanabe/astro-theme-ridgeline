@@ -3,81 +3,99 @@ draft: false
 title: Content showcase
 description: Preview common documentation patterns, equations, Mermaid diagrams, components, and highlighted code.
 publishedAt: 2026-08-30
-updatedAt: 2026-09-06
+updatedAt: 2026-12-16
 tags:
   - components
   - design
 sidebar:
-  order: 2
+  order: 4
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Use this page as a visual regression check while changing the theme. It intentionally combines the content patterns that appear most often in project documentation.
+Compare each example with its rendered output. [Create a guide](/guides/writing-pages/) and paste the examples you want below its frontmatter.
 
-## A focused procedure
+## Combine steps and tabs
+
+Use the `.mdx` extension for pages with components. `Steps` formats a numbered list as a procedure. `Tabs` lets readers choose the instructions that apply to them. Reuse the same `syncKey` to remember their choice across pages.
+
+```mdx
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. Install the package.
-
-   ```sh title="Terminal"
-   pnpm add @acme/client
-   ```
-
-2. Create a client with an explicit endpoint.
-
-   ```ts title="src/client.ts"
-   import { createClient } from '@acme/client';
-
-   export const client = createClient({
-     endpoint: 'https://api.example.com',
-   });
-   ```
-
-3. Run a health check and handle failures at the application boundary.
+1. Run `pnpm dev:status` in the project directory.
+2. Open the URL in the output.
 
 </Steps>
 
-:::tip[Write for outcomes]
-Start a guide with what the reader will accomplish. Move exhaustive option lists into a reference page.
-:::
-
-## Equivalent choices
-
-Tabs are useful when readers need one of several equivalent commands. The selected package manager is remembered across pages.
-
-<Tabs syncKey="package-manager">
-  <TabItem label="pnpm" icon="seti:pnpm">
-    ```sh
-    pnpm add @acme/client
-    ```
-  </TabItem>
-  <TabItem label="npm" icon="seti:npm">
-    ```sh
-    npm install @acme/client
-    ```
-  </TabItem>
-  <TabItem label="Yarn" icon="seti:yarn">
-    ```sh
-    yarn add @acme/client
-    ```
-  </TabItem>
+<Tabs syncKey="preview-language">
+  <TabItem label="English">Open `/` for English.</TabItem>
+  <TabItem label="日本語">Open `/ja/` for Japanese.</TabItem>
 </Tabs>
+```
+
+<Steps>
+
+1. Run `pnpm dev:status` in the project directory.
+2. Open the URL in the output.
+
+</Steps>
+
+<Tabs syncKey="preview-language">
+  <TabItem label="English">Open `/` for English.</TabItem>
+  <TabItem label="日本語">Open `/ja/` for Japanese.</TabItem>
+</Tabs>
+
+## Add a tip
+
+Both `.md` and `.mdx` support `tip`, `note`, `caution`, and `danger` asides.
+
+```md
+:::tip[Can't find the URL?]
+If the server is stopped, run `pnpm dev` to start it.
+:::
+```
+
+:::tip[Can't find the URL?]
+If the server is stopped, run `pnpm dev` to start it.
+:::
 
 ## Write mathematical notation
 
-Use single dollar signs for inline notation, such as $E = mc^2$. Put longer equations between double dollar signs so they have their own line:
+Use single dollar signs for inline math and double dollar signs for display math. Write `\$` for a literal dollar sign.
+
+```md
+The energy equation is $E = mc^2$.
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+```
+
+The energy equation is $E = mc^2$.
 
 $$
 \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
 $$
 
-Equations are rendered with KaTeX during the production build and remain readable by assistive technology without client-side JavaScript.
+KaTeX renders equations at build time, so readers can view them with JavaScript disabled.
 
 ## Map a workflow
 
-Use a `flowchart` for processes and relationships that are easier to scan as a diagram. Every Mermaid diagram uses a fenced `mermaid` block and automatically follows the site color theme.
+Write a diagram inside a `mermaid` code fence. Include a title in `accTitle` and summarize the diagram in `accDescr` for readers using assistive technology. Switch between light and dark mode to see the diagram change colors.
+
+````md
+```mermaid
+flowchart LR
+    accTitle: Documentation publishing workflow
+    accDescr: Content is reviewed before publishing and revised when checks fail.
+    Write([Write content]) --> Review{Checks pass?}
+    Review -->|Yes| Publish([Publish])
+    Review -->|No| Revise[Revise]
+    Revise --> Write
+```
+````
 
 ```mermaid
 flowchart LR
@@ -154,6 +172,8 @@ architecture-beta
 ## Highlighted code
 
 The light theme uses **Slack Ochin** and the dark theme uses **Tokyo Night**. Filenames, focused lines, diffs, and copy controls are provided by Expressive Code.
+
+The API and file below are illustrative. Add `ts title="src/lib/fetch-release.ts" {7-11}` after the opening backticks to show the filename and highlight lines 7 through 11.
 
 ```ts title="src/lib/fetch-release.ts" {7-11}
 export interface Release {

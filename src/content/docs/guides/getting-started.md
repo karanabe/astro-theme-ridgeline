@@ -1,7 +1,7 @@
 ---
 draft: false
 title: Getting started
-description: Preview the site, customize its name and colors, and build it for publication.
+description: Run Ridgeline locally, add your project name and logo, and customize both home pages.
 publishedAt: 2026-08-30
 updatedAt: 2026-12-16
 tags:
@@ -11,31 +11,44 @@ sidebar:
   order: 1
 ---
 
-Create a repository from the template. Run the commands below in the directory containing `package.json`.
+This site is the sample project. Switch languages to see the same guide in Japanese, or switch themes to see the landscape change on the [home page](/).
 
-:::note[Before you publish]
-Replace the sample name “Ridgeline”, the template repository URL, and the example site URL with your own values.
-:::
+## Get the starter
 
-## Install dependencies
+Install Git, [Node.js](https://nodejs.org/) 22.12.0 or later, and [pnpm](https://pnpm.io/installation). To try the [starter repository](https://github.com/karanabe/oss-docs-starter), run the following commands in a directory where you keep projects.
 
-Use Node.js 22.12.0 or later and [pnpm](https://pnpm.io/).
+```sh title="Terminal"
+git clone https://github.com/karanabe/oss-docs-starter.git
+cd oss-docs-starter
+```
+
+For your own project, create a repository from the template and clone your copy. Run the remaining commands in the directory containing `package.json`.
+
+## Preview both languages
 
 ```sh title="Terminal"
 pnpm install
 pnpm dev
 ```
 
-The server runs in the background. Open the URL shown in the terminal and visit `/ja/` to check the Japanese version. Use `pnpm dev:status`, `pnpm dev:logs`, and `pnpm dev:stop` to inspect or stop it.
+Open the URL printed in your terminal, usually `http://localhost:4321/`. The English home page is at `/` and the Japanese one is at `/ja/`. On a phone, open the menu to find the language and theme controls.
+
+The server runs in the background. Keep it running while you edit.
+
+| Task | Command |
+| --- | --- |
+| Check the running server and its URL | `pnpm dev:status` |
+| Read the logs if a page fails to load | `pnpm dev:logs` |
+| Stop the server when you're done | `pnpm dev:stop` |
 
 ## Set the project identity
 
-Open `astro.config.mjs` and update the values in the `project` object:
+Edit the existing `project` object near the top of `astro.config.mjs`. Replace the sample name, description, and URLs below with your own. Use the repository that contains the documentation and the public address where the site will live.
 
 ```js title="astro.config.mjs"
 const project = {
   title: 'Acme CLI Docs',
-  description: 'Command-line tools for dependable release automation.',
+  description: 'Install and use the Acme command-line tools.',
   repository: 'https://github.com/acme/acme-cli',
   site: 'https://docs.acme.example',
   features: {
@@ -44,43 +57,30 @@ const project = {
 };
 ```
 
-The metadata values drive the browser title, description metadata, canonical URL, sitemap, GitHub link, and edit links. Set `features.notes` to `false` when the project does not need a Notes section.
+- Match the branch in `editLink.baseUrl` to your default branch. For example, change `/edit/master/` to `/edit/main/` for `main`.
+- Set `features.notes` to `false` if you don't need dated updates. The home page will link to [documentation tags](/tags/) in place of Notes.
+- Change `name` in `package.json` and replace `public/favicon.svg` with your logo.
 
-The header uses `project.title` in both languages. Set the branch in `editLink.baseUrl` to match your repository and replace `public/favicon.svg` with your logo.
+Reload both languages. The header should show your project title and logo. Check that the GitHub icon and the edit link on this page open your repository.
 
-## Choose the accent color
+## Customize the cover
 
-Edit the single `--project-accent-hue` value near the top of `src/styles/theme.css`.
+Edit `src/content/docs/index.mdx` and `src/content/docs/ja/index.mdx` together. The header takes its name from `project.title`, while each home page has its own text.
+
+1. Translate the page `title` and `description`, then set `hero.title` and `hero.tagline`. For example, `Acme <span>CLI</span>` puts “CLI” on a second line in the accent color.
+2. Change the labels and destinations in `hero.actions` and the `SectionLink` components below. Use the matching `/ja/` destinations in Japanese.
+3. Change `--project-accent-hue` in the existing `:root` rule in `src/styles/theme.css`. Try violet in place of the default blue (`226`).
 
 ```css title="src/styles/theme.css"
 :root {
-  --project-accent-hue: 215; /* blue */
+  --project-accent-hue: 258;
 }
 ```
 
-The light and dark palettes, navigation highlights, links, and landing-page details are derived from this hue.
+Check links and buttons in light and dark mode. The illustrations keep their original colors. See [template configuration](/reference/configuration/) to replace the landscapes or change the navigation.
 
-## Replace the sample content
+## Add your first page
 
-Start with the heading, description, and links in `src/content/docs/index.mdx` and `src/content/docs/ja/index.mdx`. See [template configuration](/reference/configuration/) for the cover images and navigation settings.
+Follow [Write a bilingual guide](/guides/writing-pages/) to create a pair of Markdown files. The [content showcase](/guides/showcase/) includes examples you can copy into a page to add tabs, equations, and diagrams.
 
-English is served from the site root. Japanese pages use the same relative path inside `src/content/docs/ja/`:
-
-```text title="Matching translated pages"
-src/content/docs/guides/installation.md
-src/content/docs/ja/guides/installation.md
-```
-
-Use `.md` for ordinary content and `.mdx` when a page needs a Starlight or Astro component. Keep filenames stable so the language switcher can connect translations.
-
-## Build before publishing
-
-```sh title="Terminal"
-pnpm build
-```
-
-The static output is written to `dist/`. A successful production build also creates the search index for both languages.
-
-:::tip[See the visual system]
-Open the [component and code showcase](/guides/showcase/) before replacing it. It demonstrates the typography, spacing, navigation, syntax themes, and common authoring patterns in one page.
-:::
+Run `pnpm build` to generate the static site in `dist/`. Before sharing it, [preview the production build and check the publishing settings](/guides/publishing/).

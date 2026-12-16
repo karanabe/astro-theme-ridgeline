@@ -3,81 +3,99 @@ draft: false
 title: コンテンツ表示サンプル
 description: よく使うドキュメント表現、数式、Mermaid図、コンポーネント、コードハイライトを確認できます。
 publishedAt: 2026-08-30
-updatedAt: 2026-09-06
+updatedAt: 2026-12-16
 tags:
   - コンポーネント
   - デザイン
 sidebar:
-  order: 2
+  order: 4
 ---
 
 import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-テーマを変更するときの表示確認に使うページです。プロジェクトのドキュメントでよく使う表現を、意図的に1ページへまとめています。
+このページでは、記述例と実際の表示を見比べられます。[ガイドを作成](/ja/guides/writing-pages/)したら、使いたい例を frontmatter の下に貼り付けてください。
 
-## 手順をわかりやすく示す
+## 手順とタブを組み合わせる
+
+コンポーネントを使うページは拡張子を `.mdx` にします。`Steps` は番号付きリストを手順として表示します。`Tabs` では読者が作業に合うタブを選べます。同じ `syncKey` を指定すると、ほかのページでも選択が引き継がれます。
+
+```mdx
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. パッケージをインストールします。
-
-   ```sh title="ターミナル"
-   pnpm add @acme/client
-   ```
-
-2. 接続先を明示してクライアントを作成します。
-
-   ```ts title="src/client.ts"
-   import { createClient } from '@acme/client';
-
-   export const client = createClient({
-     endpoint: 'https://api.example.com',
-   });
-   ```
-
-3. ヘルスチェックを実行し、アプリケーションとの境界で失敗を処理します。
+1. プロジェクトのディレクトリで `pnpm dev:status` を実行します。
+2. 表示された URL を開きます。
 
 </Steps>
 
-:::tip[成果から書き始める]
-ガイドの冒頭では、読者が何を達成できるかを示します。網羅的なオプション一覧はリファレンスへ分けてください。
-:::
-
-## 同じ目的の選択肢
-
-タブは、同じ目的を達成する複数のコマンドから1つを選ぶ場面に適しています。選択したパッケージマネージャーはページを移動しても維持されます。
-
-<Tabs syncKey="package-manager">
-  <TabItem label="pnpm" icon="seti:pnpm">
-    ```sh
-    pnpm add @acme/client
-    ```
-  </TabItem>
-  <TabItem label="npm" icon="seti:npm">
-    ```sh
-    npm install @acme/client
-    ```
-  </TabItem>
-  <TabItem label="Yarn" icon="seti:yarn">
-    ```sh
-    yarn add @acme/client
-    ```
-  </TabItem>
+<Tabs syncKey="preview-language">
+  <TabItem label="English">英語のトップページは `/` です。</TabItem>
+  <TabItem label="日本語">日本語のトップページは `/ja/` です。</TabItem>
 </Tabs>
+```
+
+<Steps>
+
+1. プロジェクトのディレクトリで `pnpm dev:status` を実行します。
+2. 表示された URL を開きます。
+
+</Steps>
+
+<Tabs syncKey="preview-language">
+  <TabItem label="English">英語のトップページは `/` です。</TabItem>
+  <TabItem label="日本語">日本語のトップページは `/ja/` です。</TabItem>
+</Tabs>
+
+## ヒントを添える
+
+`.md` と `.mdx` の両方で、`tip` のほかに `note`、`caution`、`danger` を使えます。
+
+```md
+:::tip[URL がわからないとき]
+サーバーが停止していたら、`pnpm dev` で起動できます。
+:::
+```
+
+:::tip[URL がわからないとき]
+サーバーが停止していたら、`pnpm dev` で起動できます。
+:::
 
 ## 数式を記述する
 
-インライン数式は、$E = mc^2$ のように1つのドル記号で囲みます。長い数式は2つのドル記号で囲み、独立した行に表示します。
+文中の数式はドル記号 1 つ、独立した行の数式は 2 つで囲みます。ドル記号自体を表示したいときは `\$` と書きます。
+
+```md
+エネルギーの式は $E = mc^2$ です。
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+```
+
+エネルギーの式は $E = mc^2$ です。
 
 $$
 \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
 $$
 
-数式は本番ビルド時にKaTeXで描画されます。クライアント側のJavaScriptを使わず、支援技術でも内容を読み取れます。
+数式は KaTeX がビルド時に描画するため、ブラウザーで JavaScript を無効にしても読めます。
 
 ## ワークフローを図で示す
 
-文章より図のほうが流れや関係を把握しやすい場合は、`flowchart` を使います。すべてのMermaid図は `mermaid` のコードフェンスで記述でき、配色はサイトのカラーテーマへ自動的に追従します。
+`mermaid` と指定したコードブロックに図を書きます。支援技術で内容を読み取れるよう、`accTitle` にタイトル、`accDescr` に図の要点を記述します。ライト・ダークモードを切り替えて配色の変化を確認してください。
+
+````md
+```mermaid
+flowchart LR
+    accTitle: ドキュメントを公開するまでの流れ
+    accDescr: 内容を確認してから公開し、チェックに失敗した場合は修正します。
+    Write([内容を書く]) --> Review{チェック成功？}
+    Review -->|はい| Publish([公開する])
+    Review -->|いいえ| Revise[修正する]
+    Revise --> Write
+```
+````
 
 ```mermaid
 flowchart LR
@@ -154,6 +172,8 @@ architecture-beta
 ## コードハイライト
 
 ライトテーマには **Slack Ochin**、ダークテーマには **Tokyo Night** を使用しています。ファイル名、注目行、差分、コピー操作はExpressive Codeが提供します。
+
+例の API とファイル名は架空のものです。コードブロックの開始行に `ts title="src/lib/fetch-release.ts" {7-11}` と書くと、ファイル名が表示され、7〜11 行目が強調されます。
 
 ```ts title="src/lib/fetch-release.ts" {7-11}
 export interface Release {

@@ -2,8 +2,9 @@
 draft: false
 title: Long-form reading sample
 description: Follow a documentation update through preview and build to inspect long paragraphs and terminal examples.
+tags: [documentation, design]
 sidebar:
-  order: 3
+  order: 5
 ---
 
 This page is a reading sample for the theme. It follows a plausible documentation change from the first draft to the final build, so you can judge the line length, paragraph spacing, headings, and terminal blocks while reading a continuous explanation. The commands use this repository and require Node.js, pnpm, and Git. They do not publish anything or require credentials. For the shorter setup procedure, see [Getting started](/guides/getting-started/).

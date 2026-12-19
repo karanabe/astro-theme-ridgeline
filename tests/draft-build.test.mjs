@@ -7,8 +7,32 @@ import { delimiter, dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import config from '../astro.config.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+
+async function readSitemap(output) {
+	const url = (path) => new URL(path, config.site).href;
+	const robots = await readFile(join(output, 'robots.txt'), 'utf8');
+	assert.ok(robots.split('\n').includes(`Sitemap: ${url('/sitemap-index.xml')}`));
+	const index = await readFile(join(output, 'sitemap-index.xml'), 'utf8');
+	assert.ok(index.includes(`<loc>${url('/sitemap-0.xml')}</loc>`));
+	assert.match(index, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+	const xml = await readFile(join(output, 'sitemap-0.xml'), 'utf8');
+	const entries = new Map();
+	for (const [, entry] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+		const loc = entry.match(/<loc>([^<]+)<\/loc>/)[1];
+		assert.ok(!entries.has(loc), `Duplicate sitemap URL: ${loc}`);
+		entries.set(loc, entry);
+	}
+	for (const path of ['/', '/ja/']) {
+		const entry = entries.get(url(path));
+		assert.ok(entry?.includes(`hreflang="en" href="${url('/')}"`));
+		assert.ok(entry.includes(`hreflang="ja" href="${url('/ja/')}"`));
+	}
+	assert.doesNotMatch(xml, /\/(?:ja\/)?404(?:\/|\.html)?</);
+	return entries;
+}
 
 test('production builds exclude drafts and respect publication changes on rebuild', async (t) => {
 	// Build a copy so fixture articles and generated output never modify the working site.
@@ -34,6 +58,7 @@ test('production builds exclude drafts and respect publication changes on rebuil
 						`${scope === 'notes' ? '2026-09/' : ''}${name}.${scope === 'notes' ? 'md' : 'mdx'}`),
 					marker: `DraftCheck${locale ? 'Japanese' : 'English'}${scope}${state}`,
 					draft: state === 'omitted' ? undefined : state === 'draft',
+					updatedAt: locale ? '2026-09-24' : '2026-09-23',
 				});
 			}
 		}
@@ -49,6 +74,7 @@ test('production builds exclude drafts and respect publication changes on rebuil
 				`slug: ${article.route}`,
 				...(article.draft === undefined ? [] : [`draft: ${article.draft}`]),
 				'publishedAt: 2026-09-22',
+				...(article.updatedAt === undefined ? [] : [`updatedAt: ${article.updatedAt}`]),
 				`tags: [${article.marker}]`,
 				'---',
 				article.marker,
@@ -74,6 +100,7 @@ test('production builds exclude drafts and respect publication changes on rebuil
 		}
 
 		const output = join(root, 'dist');
+		const sitemap = await readSitemap(output);
 		const files = await readdir(output, { recursive: true });
 		let searchContent = '';
 		for (const file of files.filter((path) => /\.(html|xml|json|js|pf_fragment)$/.test(path))) {
@@ -87,17 +114,24 @@ test('production builds exclude drafts and respect publication changes on rebuil
 		}
 		for (const article of articles) {
 			const html = join(output, article.route, 'index.html');
+			const entry = sitemap.get(new URL(`/${article.route}/`, config.site).href);
 			if (article.draft) {
+				assert.equal(entry, undefined, `${pass}: draft in sitemap`);
 				await assert.rejects(stat(html), { code: 'ENOENT' }, `${pass}: draft route was generated`);
 			} else {
+				assert.ok(entry, `${pass}: missing sitemap entry for ${article.route}`);
+				const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+				assert.equal(lastmod, article.updatedAt || undefined,
+					`${pass}: incorrect lastmod for ${article.route}`);
 				assert.ok((await readFile(html, 'utf8')).includes(article.marker), `${pass}: published page missing`);
 				assert.ok(searchContent.includes(article.marker), `${pass}: published search entry missing`);
 			}
 		}
 
-		// Keep omitted fields unchanged; exercise both publishing and withdrawing cached pages.
+		// Exercise both an empty date and an omitted field on pages that stay published.
 		for (const article of articles) {
 			if (article.draft !== undefined) article.draft = !article.draft;
+			else article.updatedAt = article.route.includes('notes/') ? '' : undefined;
 		}
 	}
 });

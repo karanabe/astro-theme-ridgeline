@@ -15,7 +15,9 @@ pnpm dev
 
 Open the URL printed in your terminal. Stop the background server with `pnpm dev:stop`.
 
-To make it yours, edit `project` in [astro.config.mjs](./astro.config.mjs) and replace the sample pages in `src/content/docs/`. Run `pnpm build` to generate the static site in `dist/`.
+To make it yours, edit `project` in [astro.config.mjs](./astro.config.mjs) and replace the sample pages in `src/content/docs/`. Set `project.site` to your public URL before deploying.
+
+Run `pnpm build` to generate the static site in `dist/`. The generated `robots.txt` points to `/sitemap-index.xml` on your domain. The sitemap links English and Japanese versions and includes `lastmod` for pages with an `updatedAt` date.
 
 ### License
 

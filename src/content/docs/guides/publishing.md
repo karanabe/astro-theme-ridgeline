@@ -1,6 +1,7 @@
 ---
 title: Publish the site
 description: Replace the samples, test the production build, and deploy the static files to your host.
+updatedAt: 2026-12-20
 tags: [setup, deployment]
 sidebar:
   order: 3
@@ -22,7 +23,7 @@ pnpm build
 pnpm preview
 ```
 
-The tests check draft exclusion, KaTeX versions, and equation rendering. The build writes the static pages, sitemap, and Pagefind search index to `dist/`. The preview serves those files locally. Rebuild after editing the source to see changes in the preview.
+The tests check draft exclusion, sitemap entries, KaTeX versions, and equation rendering. The build writes the static pages, `robots.txt`, sitemap files, and Pagefind search index to `dist/`. The preview serves those files locally. Rebuild after editing the source to see changes in the preview.
 
 ## Verify the output
 
@@ -32,6 +33,7 @@ Open the preview URL printed in the terminal.
 2. Search for a phrase from a published guide in each language. Try a unique phrase from a draft and verify that it has no results.
 3. Check the sidebar, heading links, GitHub link, and edit link. If Notes is enabled, try its monthly archive and tag search.
 4. Use the keyboard to navigate in both color modes. At phone width, check the menu, long code lines, and the [sample diagrams](/guides/showcase/) if you kept them.
+5. Open `/robots.txt` and check that the sitemap URL points to `/sitemap-index.xml` on your public domain. In the preview, open `/sitemap-index.xml` and check that the files it lists include both languages.
 
 ## Deploy the static files
 

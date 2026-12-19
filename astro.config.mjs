@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import rehypeMermaid from './src/plugins/rehype-mermaid.mjs';
+import sitemap from './src/plugins/sitemap.mjs';
 
 // Update these values when adopting the template for a project.
 const project = {
@@ -16,6 +17,11 @@ const project = {
 		// Set to false to omit Notes header navigation, routes, and search entries.
 		notes: true,
 	},
+};
+
+const locales = {
+	root: { label: 'English', lang: 'en' },
+	ja: { label: '日本語', lang: 'ja' },
 };
 
 // https://astro.build/config
@@ -33,14 +39,12 @@ export default defineConfig({
 		}),
 	},
 	integrations: [
+		sitemap(locales),
 		starlight({
 			title: project.title,
 			logo: { src: './public/favicon.svg' },
 			description: project.description,
-			locales: {
-				root: { label: 'English', lang: 'en' },
-				ja: { label: '日本語', lang: 'ja' },
-			},
+			locales,
 			social: [{ icon: 'github', label: 'GitHub', href: project.repository }],
 			editLink: {
 				baseUrl: `${project.repository}/edit/master/`,

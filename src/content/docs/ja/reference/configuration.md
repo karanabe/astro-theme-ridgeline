@@ -3,7 +3,7 @@ draft: false
 title: テンプレート設定
 description: スターター導入時に変更するファイルと設定の一覧です。
 publishedAt: 2026-08-30
-updatedAt: 2026-12-16
+updatedAt: 2026-12-20
 tags:
   - 設定
   - リファレンス
@@ -23,7 +23,7 @@ sidebar:
 | `project.description` | サイトの既定の説明文 |
 | `project.repository` | GitHub リンクと編集リンクのベース URL |
 | `editLink.baseUrl` | ブランチ名を含む編集用 URL。初期設定のブランチは `master` |
-| `project.site` | 正規 URL とサイトマップに使う公開先 |
+| `project.site` | 正規 URL、サイトマップの各項目、`robots.txt` 内のサイトマップ URL に使う公開先 |
 | `project.features.notes` | Notes のナビゲーション、ページ、検索対象。初期設定では有効 |
 
 ## 表紙と配色
@@ -88,6 +88,8 @@ sidebar:
 `description` は、ヒーローのないページでタイトルの下に表示されます。本文に入る前に内容が伝わる短い説明にしてください。
 
 `publishedAt` と `updatedAt` にはISO形式の日付を指定します。通常のページでは、日付やタグがある場合に説明の下へ小さなメタデータ行を表示します。日付は `updatedAt` を優先し、未指定の場合は `publishedAt` を使います。ページの言語に合わせて表示し、タイムゾーンによる日付のずれを避けるためUTCで整形します。
+
+各言語の `updatedAt` には、そのページの内容を最後に大きく変更した日付を設定します。サイトマップの `<lastmod>` には UTC の日付を `YYYY-MM-DD` 形式で出力します。`updatedAt` が未指定または空欄のページではタグを省略します。
 
 タグは3件まで直接表示します。4件以上は件数の表示に折りたたみ、ポインターやキーボードで開いて確認できます。日付とタグがないページやsplashページでは、メタデータ行を表示しません。日付とタグはHTMLのメタデータにも出力します。
 

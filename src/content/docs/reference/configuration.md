@@ -3,7 +3,7 @@ draft: false
 title: Template configuration
 description: Files and settings intended to be changed when adopting the starter.
 publishedAt: 2026-08-30
-updatedAt: 2026-12-16
+updatedAt: 2026-12-20
 tags:
   - configuration
   - reference
@@ -23,7 +23,7 @@ In `astro.config.mjs`, look for `project` at the top of the file and `editLink` 
 | `project.description` | Default site description |
 | `project.repository` | GitHub link and base for edit links |
 | `editLink.baseUrl` | Edit URL including the branch, initially `master` |
-| `project.site` | Public URL for canonical links and the sitemap |
+| `project.site` | Public URL for canonical links, sitemap entries, and the sitemap URL in `robots.txt` |
 | `project.features.notes` | Notes navigation, routes, and search entries, enabled by default |
 
 ## Cover and colors
@@ -88,6 +88,8 @@ Set `draft: true` on every translation to withhold an article in all languages. 
 `description` appears below the page title on pages without a hero. Keep it short enough to introduce the subject before the main content.
 
 `publishedAt` and `updatedAt` accept ISO dates. Regular pages show a small metadata row below the description when dates or tags are provided. The displayed date is `updatedAt`, or `publishedAt` when no update date is set. Dates are formatted in the page's language using UTC to avoid shifting calendar dates between time zones.
+
+Set `updatedAt` to the date of the last significant change to each translation. The sitemap records the UTC date as `<lastmod>` in `YYYY-MM-DD` format and omits the tag when `updatedAt` is missing or empty.
 
 Up to three tags appear directly in the row. Four or more tags are collapsed behind a count that readers can open with a pointer or keyboard. Pages without dates or tags omit the row, as do splash pages. Dates and tags are also emitted as HTML metadata.
 

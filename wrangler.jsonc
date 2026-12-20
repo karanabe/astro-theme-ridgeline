@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "ridgeline",
+  "name": "astro-theme-ridgeline",
   "compatibility_date": "2026-12-20",
   "workers_dev": false,
   "assets": {

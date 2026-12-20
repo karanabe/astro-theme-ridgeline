@@ -2,6 +2,8 @@
 
 An [Astro Starlight](https://starlight.astro.build/) template for open-source documentation in English and Japanese, with full-text search and optional project notes.
 
+View the live demo in [English](https://ridgeline.foundation2.dev/) or [日本語](https://ridgeline.foundation2.dev/ja/).
+
 ## Try it locally
 
 You'll need Git, [Node.js](https://nodejs.org/) 22.12.0 or later, and [pnpm](https://pnpm.io/installation).
@@ -27,7 +29,7 @@ The generated `robots.txt` points to `/sitemap-index.xml` on your domain. The si
 
 ## Deploy to Cloudflare Workers (optional)
 
-1. Set `name` in [wrangler.jsonc](./wrangler.jsonc) to match your Worker name.
+1. Set `name` in [wrangler.jsonc](./wrangler.jsonc) to match your Worker name. The default is `astro-theme-ridgeline`.
 2. In [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), set the build command to `pnpm build`, the deploy command to `npx wrangler deploy`, and the build variable `SITE_URL` to your full public URL.
 3. Add your [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in the Cloudflare dashboard under **Settings → Domains & Routes**. The configuration disables the default `workers.dev` address.
 

@@ -25,7 +25,15 @@ SITE_URL=https://ridgeline.foundation2.dev pnpm build
 
 The generated `robots.txt` points to `/sitemap-index.xml` on your domain. The sitemap links English and Japanese versions and includes `lastmod` for pages with an `updatedAt` date.
 
-### License
+## Deploy to Cloudflare Workers (optional)
+
+1. Set `name` in [wrangler.jsonc](./wrangler.jsonc) to match your Worker name.
+2. In [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), set the build command to `pnpm build`, the deploy command to `npx wrangler deploy`, and the build variable `SITE_URL` to your full public URL.
+3. Add your [custom domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) in the Cloudflare dashboard under **Settings → Domains & Routes**. The configuration disables the default `workers.dev` address.
+
+If you use another host, you can remove `wrangler.jsonc`.
+
+## License
 
 <sup>
 Licensed under the <a href="LICENSE">MIT License</a>.

@@ -9,7 +9,7 @@ sidebar:
 
 ## 公開する内容を確認する
 
-- `astro.config.mjs` の `project.site` にサイトの公開 URL を設定します。`https://docs.example.com` のままにすると、正規 URL とサイトマップがサンプルのドメインを指します。
+- ホスティング先のビルド環境で、環境変数 `SITE_URL` に `https://` を含む公開 URL を設定します。未設定の場合は、正規 URL とサイトマップが自分のドメインを指すように、`astro.config.mjs` の `project.site` を `https://docs.example.com` から変更します。
 - 両言語のガイド、リファレンス、日付付きノートを自分の内容に差し替えます。ガイドの入口を `guides/getting-started.md` から変更するときは、`src/components/PrimaryNavigation.astro` の「ドキュメント」のリンク先も変更します。サンプルを削除する前に、両言語のトップページのボタンと各セクションのリンク先を更新してください。
 - [書き終えたページ](/ja/guides/writing-pages/)は両言語で `draft: false`、作成中のページは両言語で `draft: true` にします。`public/` に公開してよいファイルだけが入っていることも確認します。
 

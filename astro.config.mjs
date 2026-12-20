@@ -26,7 +26,7 @@ const locales = {
 
 // https://astro.build/config
 export default defineConfig({
-	site: project.site,
+	site: process.env.SITE_URL?.trim() || project.site,
 	vite: {
 		define: {
 			__PROJECT_NOTES_ENABLED__: JSON.stringify(project.features.notes),

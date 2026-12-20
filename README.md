@@ -15,9 +15,15 @@ pnpm dev
 
 Open the URL printed in your terminal. Stop the background server with `pnpm dev:stop`.
 
-To make it yours, edit `project` in [astro.config.mjs](./astro.config.mjs) and replace the sample pages in `src/content/docs/`. Set `project.site` to your public URL before deploying.
+To make it yours, edit `project` in [astro.config.mjs](./astro.config.mjs) and replace the sample pages in `src/content/docs/`. Before deploying, set `SITE_URL` in your host's build environment or replace the default `project.site` value (`https://docs.example.com`).
 
-Run `pnpm build` to generate the static site in `dist/`. The generated `robots.txt` points to `/sitemap-index.xml` on your domain. The sitemap links English and Japanese versions and includes `lastmod` for pages with an `updatedAt` date.
+Run `pnpm build` to generate the static site in `dist/`. To build the Ridgeline demo in a POSIX shell, pass the URL directly to the command.
+
+```sh
+SITE_URL=https://ridgeline.foundation2.dev pnpm build
+```
+
+The generated `robots.txt` points to `/sitemap-index.xml` on your domain. The sitemap links English and Japanese versions and includes `lastmod` for pages with an `updatedAt` date.
 
 ### License
 

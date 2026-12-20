@@ -9,7 +9,7 @@ sidebar:
 
 ## Check what will go live
 
-- In `astro.config.mjs`, set `project.site` to the public site URL. Leaving `https://docs.example.com` in place sends canonical links and the sitemap to the example domain.
+- Set `SITE_URL` to your full public URL in your host's build environment. If you leave it unset, replace `https://docs.example.com` in `project.site` in `astro.config.mjs` so canonical links and the sitemap use your domain.
 - Replace the sample guides, reference pages, and dated notes in both languages. Keep `guides/getting-started.md` as your entry point or change the **Docs** link in `src/components/PrimaryNavigation.astro`. Update the buttons and section links in both home pages before removing their destinations.
 - Set `draft: false` in both versions of each [finished page](/guides/writing-pages/). Keep `draft: true` in both versions of unfinished pages. Check that `public/` contains only files you intend to publish.
 

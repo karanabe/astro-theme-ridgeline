@@ -26,6 +26,8 @@ sidebar:
 | `project.site` | 正規 URL、サイトマップの各項目、`robots.txt` 内のサイトマップ URL に使う公開先 |
 | `project.features.notes` | Notes のナビゲーション、ページ、検索対象。初期設定では有効 |
 
+シェルまたはホスティング先のビルド環境で `SITE_URL` を設定すると、その値が `project.site` より優先されます。`SITE_URL` が未設定または空欄の場合は `project.site`（初期値は `https://docs.example.com`）を使います。この設定ファイルは `.env` を読み込みません。
+
 ## 表紙と配色
 
 - **ロゴ**　`public/favicon.svg` をヘッダーとブラウザーのタブに使います。

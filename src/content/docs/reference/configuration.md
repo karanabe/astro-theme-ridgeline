@@ -26,6 +26,8 @@ In `astro.config.mjs`, look for `project` at the top of the file and `editLink` 
 | `project.site` | Public URL for canonical links, sitemap entries, and the sitemap URL in `robots.txt` |
 | `project.features.notes` | Notes navigation, routes, and search entries, enabled by default |
 
+Set `SITE_URL` in your shell or hosting provider's build environment to override `project.site`. If `SITE_URL` is unset or blank, the build uses `project.site`, which defaults to `https://docs.example.com`. The config does not load `.env` files.
+
 ## Cover and colors
 
 - **Logo.** `public/favicon.svg` supplies the header image and browser tab icon.

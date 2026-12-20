@@ -11,8 +11,8 @@ import config from '../astro.config.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
-async function readSitemap(output) {
-	const url = (path) => new URL(path, config.site).href;
+async function readSitemap(output, site) {
+	const url = (path) => new URL(path, site).href;
 	const robots = await readFile(join(output, 'robots.txt'), 'utf8');
 	assert.ok(robots.split('\n').includes(`Sitemap: ${url('/sitemap-index.xml')}`));
 	const index = await readFile(join(output, 'sitemap-index.xml'), 'utf8');
@@ -26,6 +26,8 @@ async function readSitemap(output) {
 		entries.set(loc, entry);
 	}
 	for (const path of ['/', '/ja/']) {
+		const html = await readFile(join(output, path, 'index.html'), 'utf8');
+		assert.ok(html.includes(`rel="canonical" href="${url(path)}"`));
 		const entry = entries.get(url(path));
 		assert.ok(entry?.includes(`hreflang="en" href="${url('/')}"`));
 		assert.ok(entry.includes(`hreflang="ja" href="${url('/ja/')}"`));
@@ -64,7 +66,11 @@ test('production builds exclude drafts and respect publication changes on rebuil
 		}
 	}
 
-	for (const pass of ['initial build', 'rebuild after changing publication status']) {
+	for (const [pass, env] of [
+		['initial build', {}],
+		['rebuild after changing publication status and site URL', { SITE_URL: 'https://preview.example.org' }],
+	]) {
+		const site = env.SITE_URL ?? config.site;
 		for (const article of articles) {
 			await mkdir(dirname(article.file), { recursive: true });
 			await writeFile(article.file, [
@@ -86,6 +92,7 @@ test('production builds exclude drafts and respect publication changes on rebuil
 				cwd: root,
 				env: {
 					...process.env,
+					...env,
 					ASTRO_TELEMETRY_DISABLED: '1',
 					// Match pnpm's CLI shim when resolving bundled native dependencies.
 					NODE_PATH: [join(root, 'node_modules/.pnpm/node_modules'), process.env.NODE_PATH]
@@ -100,7 +107,7 @@ test('production builds exclude drafts and respect publication changes on rebuil
 		}
 
 		const output = join(root, 'dist');
-		const sitemap = await readSitemap(output);
+		const sitemap = await readSitemap(output, site);
 		const files = await readdir(output, { recursive: true });
 		let searchContent = '';
 		for (const file of files.filter((path) => /\.(html|xml|json|js|pf_fragment)$/.test(path))) {
@@ -114,7 +121,7 @@ test('production builds exclude drafts and respect publication changes on rebuil
 		}
 		for (const article of articles) {
 			const html = join(output, article.route, 'index.html');
-			const entry = sitemap.get(new URL(`/${article.route}/`, config.site).href);
+			const entry = sitemap.get(new URL(`/${article.route}/`, site).href);
 			if (article.draft) {
 				assert.equal(entry, undefined, `${pass}: draft in sitemap`);
 				await assert.rejects(stat(html), { code: 'ENOENT' }, `${pass}: draft route was generated`);
